@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>進化 CREW | Invitación</title>
+
+
+<link rel="stylesheet" href="css/style.css">
+
+
+</head>
+
+
+<body>
+
+
+
+<main class="invitation-container">
+
+
+
+<section class="invitation-wrapper">
+
+
+
+
+
+<header class="invitation-header">
+
+
+<div class="system-title">
+
+進化
+
+</div>
+
+
+
+<div class="invitation-subtitle">
+
+INVITACIÓN PRIVADA
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<!-- IDENTIDAD -->
+
+<section class="identity-card cyber-card">
+
+
+
+<div class="identity-label">
+
+INVITADO SELECCIONADO
+
+</div>
+
+
+
+
+
+<div
+
+class="identity-name"
+
+id="guestName"
+
+>
+
+CARGANDO...
+
+</div>
+
+
+
+
+
+
+<div class="identity-grid">
+
+
+
+
+
+<div class="identity-item">
+
+<span>
+
+IDENTIFICADOR
+
+</span>
+
+
+<strong id="guestId">
+
+---
+
+</strong>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="identity-item">
+
+<span>
+
+GÉNERO
+
+</span>
+
+
+<strong id="guestGender">
+
+---
+
+</strong>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="identity-item">
+
+<span>
+
+ESTADO
+
+</span>
+
+
+<strong
+
+id="guestStatus"
+
+class="status-active"
+
+>
+
+---
+
+</strong>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="identity-item">
+
+<span>
+
+INVITACIONES DISPONIBLES
+
+</span>
+
+
+<strong id="guestTokens">
+
+---
+
+</strong>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- EVENTO -->
+
+<section class="event-card">
+
+
+
+<div class="event-title">
+
+PROTOCOLO DEL EVENTO
+
+</div>
+
+
+
+
+
+<div class="event-grid">
+
+
+
+
+
+<div class="event-box">
+
+<span>
+
+FECHA
+
+</span>
+
+
+<strong id="eventDate">
+
+---
+
+</strong>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="event-box">
+
+<span>
+
+HORA
+
+</span>
+
+
+<strong id="eventTime">
+
+---
+
+</strong>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="event-box">
+
+<span>
+
+VESTIMENTA
+
+</span>
+
+
+<strong id="dressCode">
+
+---
+
+</strong>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="event-description">
+
+
+
+<div class="event-description-title">
+
+SOBRE EL EVENTO
+
+</div>
+
+
+
+
+
+<p id="eventDescription">
+
+CARGANDO INFORMACIÓN...
+
+</p>
+
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- UBICACION -->
+
+<section class="location-card">
+
+
+
+<div class="location-title">
+
+SISTEMA DE UBICACIÓN
+
+</div>
+
+
+
+
+
+
+
+<div class="radar">
+
+
+<div class="radar-scan"></div>
+
+
+</div>
+
+
+
+
+
+
+
+<button
+
+class="cyber-button"
+
+id="locationButton"
+
+>
+
+ABRIR UBICACIÓN
+
+</button>
+
+
+
+
+
+
+
+<div
+
+id="locationMessage"
+
+class="login-message"
+
+>
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- TOKENS -->
+
+<section class="token-panel">
+
+
+
+<div class="token-title">
+
+RED DE INVITACIONES
+
+</div>
+
+
+
+
+
+
+
+<div
+
+class="tokens"
+
+id="tokensContainer"
+
+>
+
+</div>
+
+
+
+
+
+
+
+<button
+
+class="cyber-button"
+
+id="referralButton"
+
+>
+
+INVITAR CONTACTO
+
+</button>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- CONFIRMACION -->
+
+<section class="confirm-area">
+
+
+
+<button
+
+class="cyber-button confirm-button"
+
+id="confirmButton"
+
+>
+
+CONFIRMAR ASISTENCIA
+
+</button>
+
+
+
+
+
+
+
+<button
+
+class="cyber-button"
+
+id="cancelAttendance"
+
+style="margin-top:15px;"
+
+>
+
+CANCELAR CONFIRMACIÓN
+
+</button>
+
+
+
+
+
+
+
+<div
+
+id="confirmMessage"
+
+class="login-message"
+
+>
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+</section>
+
+
+
+</main>
+
+
+
+
+
+
+
+
+
+<!-- =================================================
+     FIREBASE
+================================================= -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="js/firebase.js"></script>
+
+
+<!-- =================================================
+     SISTEMA
+================================================= -->
+
+<script src="js/database.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/invitation.js"></script>
+
+<script src="js/audio.js"></script>
+
+<script src="js/matrix.js"></script>
+
+
+
+</body>
+
+</html>

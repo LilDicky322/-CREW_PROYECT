@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>進化 CREW | Private Access</title>
+
+
+<link rel="stylesheet" href="css/style.css">
+
+
+</head>
+
+
+
+<body>
+
+
+
+<main class="login-container">
+
+
+<section class="login-terminal cyber-card">
+
+
+
+<div class="login-logo">
+
+進化
+
+</div>
+
+
+
+<div class="login-subtitle">
+
+SISTEMA DE ACCESO PRIVADO
+
+</div>
+
+
+
+
+
+<div class="login-status">
+
+● SYSTEMA ONLINE
+
+<br>
+
+BASE DE DATOS CONECTADA
+
+</div>
+
+
+
+
+
+
+
+
+
+<form id="loginForm">
+
+
+
+<div class="form-group">
+
+
+<label>
+
+IDENTIFICADOR
+
+</label>
+
+
+<input
+
+id="identifier"
+
+class="form-control"
+
+type="text"
+
+placeholder="INGRESA ID"
+
+autocomplete="off"
+
+>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="form-group">
+
+
+<label>
+
+SECURITY KEY
+
+</label>
+
+
+<input
+
+id="password"
+
+class="form-control"
+
+type="password"
+
+placeholder="INGRESA CONTRASEÑA"
+
+>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<button
+
+class="cyber-button"
+
+type="submit"
+
+>
+
+
+INICIAR ACCESO
+
+
+</button>
+
+
+
+
+
+
+
+<div
+
+id="loginMessage"
+
+class="login-message"
+
+>
+
+
+</div>
+
+
+
+</form>
+
+
+
+
+</section>
+
+
+
+</main>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ACCESS SCREEN -->
+
+
+<div
+
+class="access-overlay"
+
+id="accessOverlay"
+
+>
+
+
+
+<div class="access-icon">
+
+✓
+
+</div>
+
+
+
+<div class="access-text">
+
+ACCESS GRANTED
+
+</div>
+
+
+
+<div
+
+class="access-detail"
+
+id="accessDetail"
+
+>
+
+IDENTITY VERIFIED
+
+</div>
+
+
+
+
+<div class="loading-bar"></div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- FIREBASE -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+
+<script src="js/firebase.js"></script>
+
+
+<!-- SISTEMA -->
+
+<script src="js/app.js"></script>
+
+<script src="js/database.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/audio.js"></script>
+
+<script src="js/matrix.js"></script>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+const form =
+
+document.getElementById(
+"loginForm"
+);
+
+
+
+const message =
+
+document.getElementById(
+"loginMessage"
+);
+
+
+
+const overlay =
+
+document.getElementById(
+"accessOverlay"
+);
+
+
+
+const detail =
+
+document.getElementById(
+"accessDetail"
+);
+
+
+
+
+
+
+
+form.addEventListener(
+
+"submit",
+
+async (e)=>{
+
+
+console.log(
+
+"SUBMIT ENTRÓ"
+
+);
+
+
+
+e.preventDefault();
+
+
+
+
+
+
+
+const id =
+
+document.getElementById(
+"identifier"
+).value;
+
+
+
+
+
+
+
+const pass =
+
+document.getElementById(
+"password"
+).value;
+
+
+
+
+
+
+
+console.log(
+
+"ANTES LOGIN",
+
+id,
+
+pass
+
+);
+
+
+
+
+
+
+
+const result =
+
+await loginUser(
+
+id,
+
+pass
+
+);
+
+
+
+
+
+
+
+console.log(
+
+"DESPUES LOGIN",
+
+result
+
+);
+
+
+
+
+
+
+
+if(!result.success){
+
+
+
+message.textContent =
+
+result.message;
+
+
+
+message.className =
+
+"login-message message-error";
+
+
+
+return;
+
+
+
+}
+
+
+
+
+
+
+
+message.textContent =
+
+"ACCESS VERIFIED";
+
+
+
+message.className =
+
+"login-message message-success";
+
+
+
+
+
+
+
+window.dispatchEvent(
+
+new Event(
+
+"accessGranted"
+
+)
+
+);
+
+
+
+
+
+
+
+detail.textContent =
+
+"IDENTITY: "
+
++
+
+result.user.id;
+
+
+
+
+
+
+
+overlay.classList.add(
+
+"active"
+
+);
+
+
+
+
+
+
+
+
+setTimeout(()=>{
+
+
+
+window.location.href =
+
+result.redirect;
+
+
+
+},2200);
+
+
+
+
+
+}
+
+
+
+);
+
+
+</script>
+
+
+
+
+
+
+
+</body>
+
+
+</html>

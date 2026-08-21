@@ -1,0 +1,47 @@
+[
+    {
+        "id": "ADMIN322",
+        "password": "LD322.B",
+        "role": "ADMIN",
+        "status": "ACTIVE"
+    },
+
+
+    {
+        "id": "LD",
+        "password": "@LD322.LD",
+        "name": "DICKY",
+        "lastname": "",
+        "gender": "HOMBRE",
+        "tokens": 5,
+        "tokensUsed": 0,
+        "status": "ACTIVE",
+        "role": "GUEST"
+    },
+
+
+    {
+        "id": "MAKOTO",
+        "password": "@MAKOTO322.M",
+        "name": "MAKOTO",
+        "lastname": "",
+        "gender": "HOMBRE",
+        "tokens": 5,
+        "tokensUsed": 0,
+        "status": "ACTIVE",
+        "role": "GUEST"
+    },
+
+
+    {
+        "id": "NEGRO",
+        "password": "NEGRO322.N",
+        "name": "NEGRO",
+        "lastname": "",
+        "gender": "HOMBRE",
+        "tokens": 5,
+        "tokensUsed": 0,
+        "status": "ACTIVE",
+        "role": "GUEST"
+    }
+]

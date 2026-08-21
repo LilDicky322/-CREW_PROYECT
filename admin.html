@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>進化 CREW | Centro de Control</title>
+
+
+<link rel="stylesheet" href="css/style.css">
+
+
+</head>
+
+
+<body>
+
+
+
+<main class="admin-container">
+
+
+
+<header class="admin-header">
+
+
+<div class="admin-logo">
+
+進化 ADMIN
+
+</div>
+
+
+<button
+
+class="logout-button"
+
+id="logout"
+
+>
+
+CERRAR SESIÓN
+
+</button>
+
+
+</header>
+
+
+
+
+
+
+
+
+<!-- ESTADISTICAS -->
+
+<section class="stats-grid">
+
+
+
+<div class="stat-card">
+
+<span>
+
+TOTAL USUARIOS
+
+</span>
+
+
+<strong id="totalUsers">
+
+0
+
+</strong>
+
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+<span>
+
+SOLICITUDES PENDIENTES
+
+</span>
+
+
+<strong id="pendingRequests">
+
+0
+
+</strong>
+
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+<span>
+
+INVITACIONES DISPONIBLES
+
+</span>
+
+
+<strong id="totalTokens">
+
+0
+
+</strong>
+
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+<span>
+
+SISTEMA
+
+</span>
+
+
+<strong>
+
+ONLINE
+
+</strong>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- SOLICITUDES -->
+
+<section class="admin-section">
+
+
+
+<div class="admin-section-title">
+
+SOLICITUDES DE INVITACIÓN
+
+</div>
+
+
+
+<div
+
+id="requestsContainer"
+
+>
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- BASE USUARIOS -->
+
+<section class="admin-section">
+
+
+
+<div class="admin-section-title">
+
+BASE DE USUARIOS
+
+</div>
+
+
+
+
+
+<table class="user-table">
+
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>NOMBRE</th>
+
+<th>GÉNERO</th>
+
+<th>TOKENS</th>
+
+<th>ESTADO</th>
+
+</tr>
+
+
+</thead>
+
+
+
+
+<tbody
+
+id="usersTable"
+
+>
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- CREAR ACCESO -->
+
+<section class="admin-section">
+
+
+
+<div class="admin-section-title">
+
+CREAR NUEVO ACCESO
+
+</div>
+
+
+
+
+
+
+
+<div class="referral-form">
+
+
+
+
+
+
+<div class="form-group">
+
+
+<label>
+
+IDENTIFICADOR
+
+</label>
+
+
+<input
+
+class="form-control"
+
+id="newID"
+
+placeholder="EJ: CARLOS01"
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="form-group">
+
+
+<label>
+
+NOMBRE
+
+</label>
+
+
+<input
+
+class="form-control"
+
+id="newName"
+
+placeholder="NOMBRE COMPLETO"
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="form-group">
+
+
+<label>
+
+GÉNERO
+
+</label>
+
+
+<select
+
+class="form-control"
+
+id="newGender"
+
+>
+
+
+<option value="HOMBRE">
+
+HOMBRE
+
+</option>
+
+
+
+<option value="MUJER">
+
+MUJER
+
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="form-group">
+
+
+<label>
+
+CLAVE DE SEGURIDAD
+
+</label>
+
+
+<input
+
+class="form-control"
+
+id="newPassword"
+
+placeholder="CLAVE"
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+
+<button
+
+class="cyber-button"
+
+id="createUser"
+
+>
+
+CREAR ACCESO
+
+</button>
+
+
+
+
+
+
+<div
+
+id="adminMessage"
+
+class="login-message"
+
+>
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ULTIMO ACCESO -->
+
+<section class="admin-section">
+
+
+
+<div class="admin-section-title">
+
+ÚLTIMO ACCESO GENERADO
+
+</div>
+
+
+
+
+
+
+
+<div class="request-card">
+
+
+
+<div class="request-info">
+
+
+
+<div>
+
+IDENTIFICADOR:
+
+<br>
+
+<strong id="generatedID">
+
+---
+
+</strong>
+
+</div>
+
+
+
+
+
+
+
+<div>
+
+CLAVE:
+
+<br>
+
+<strong id="generatedPassword">
+
+---
+
+</strong>
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<button
+
+class="cyber-button"
+
+id="copyCredentials"
+
+>
+
+COPIAR CREDENCIALES
+
+</button>
+
+
+
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+</main>
+
+
+
+
+
+
+
+
+
+<!-- FIREBASE -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="js/firebase.js"></script>
+
+<script src="js/app.js"></script>
+
+<script src="js/database.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/admin.js"></script>
+
+
+
+</body>
+
+
+</html>

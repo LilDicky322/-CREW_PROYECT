@@ -1,0 +1,62 @@
+{
+    "system": {
+
+        "name": "進化 CREW",
+
+        "version": "2.0"
+
+    },
+
+
+    "event": {
+
+
+        "name": "進化 CREW",
+
+
+        "date": "17/09/2026",
+
+
+        "time": "22:00",
+
+
+        "dressCode": "DARK",
+
+
+        "description":
+
+        "Una experiencia privada donde la música, la estética y la conexión crean una noche exclusiva para invitados seleccionados. El acceso será habilitado únicamente para personas confirmadas dentro del sistema."
+
+    },
+
+
+    "location": {
+
+
+        "name":
+
+        "EVENT LOCATION",
+
+
+        "mapUrl":
+
+        "https://maps.app.goo.gl/szbr8ARKeSD2p2Dm9",
+
+
+        "status":
+
+        "UBICACIÓN ENCRIPTADA"
+
+    },
+
+
+    "tokens": {
+
+
+        "default":
+
+        5
+
+    }
+
+}
